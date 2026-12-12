@@ -20,22 +20,14 @@ Crea una API key su [console.groq.com](https://console.groq.com). Inizia con `gs
 ### 3. Chiavi nell'app
 Apri `lib/config.dart` e sostituisci i tre segnaposto.
 
-### 4. Cartelle iOS/Android
-Il repository contiene solo il codice Dart. Le cartelle native si generano così:
+### 4. Dipendenze
+Le cartelle `android/` e `ios/` sono già nel repository, con i permessi necessari (Internet, fotocamera, foto) e il codice nativo per salvare file in Download su Android.
 
 ```bash
-bash setup_piattaforme.sh      # macOS / Linux
-```
-
-Lo script esegue `flutter create` e aggiunge i permessi necessari.
-
-**Su Windows (solo Android)**, fai a mano:
-```bash
-flutter create --org it.ema --project-name guida_museale --platforms=android .
 flutter pub get
 ```
-Poi elimina `test/widget_test.dart` e, in `android/app/src/main/AndroidManifest.xml`, aggiungi sopra `<application` questa riga:
-`<uses-permission android:name="android.permission.INTERNET"/>`
+
+Solo se le cartelle native mancassero (per esempio in una copia del solo codice Dart), si rigenerano con `bash setup_piattaforme.sh` (macOS / Linux). Dopo averlo eseguito, su Android va riportato il salvataggio in Download in `MainActivity.kt`, come nel repository.
 
 ### 5. Esecuzione
 ```bash
@@ -44,12 +36,13 @@ flutter run            # oppure flutter run -d <id-dispositivo>
 ```
 - **Android:** attiva *Opzioni sviluppatore → Debug USB* sul telefono.
 - **iOS (serve un Mac con Xcode):** apri `ios/Runner.xcworkspace` in Xcode. In *Runner → Signing & Capabilities* scegli il tuo *Team* (va bene l'Apple ID gratuito) e, se serve, cambia il Bundle Identifier. Sul telefono abilita la *Modalità sviluppatore* e, al primo avvio, autorizza lo sviluppatore in *Impostazioni → Generali → VPN e gestione dispositivi*.
-- Sul **simulatore iOS** non c'è la fotocamera: usa il pulsante **"Simula la scansione"**.
+- Sul **simulatore iOS** e sull'**emulatore Android** non c'è una fotocamera utile: usa il pulsante **"Simula la scansione"**.
+- Il salvataggio diretto in Download su Android richiede **Android 10 o superiore**.
 
 ## Come provare gli scenari
 
 **S1 – Curatore: digitalizzare un'opera e generare il QR**
-C1 "Registra il museo" → C2 compila i campi e "Crea account" → si torna a C1 → "Accedi" → C3 "+ Nuova opera" → C5 compila la scheda, carica l'immagine e "Salva scheda" → l'opera compare in C3 → apri l'opera → C4 "QR code" → C6 "Scarica PNG" o "Stampa PDF".
+C1 "Registra il museo" → C2 compila i campi e "Crea account" → si torna a C1 → "Accedi" → C3 "+ Nuova opera" → C5 compila la scheda, carica l'immagine e "Salva scheda" → l'opera compare in C3 → apri l'opera → C4 "QR code" → C6 "Scarica PNG" o "Stampa PDF". Su Android il PNG va in Download, con un pulsante CONDIVIDI; su iOS si apre il menu di condivisione.
 
 **S2 – Visitatore: scansionare e chiedere al chatbot**
 C1 "Apri la guida e scansiona un QR" → V1 inquadra il QR (oppure "Simula la scansione") → V2 scheda, "Utile" → "Chiedi al chatbot" → V3 domanda presente nella scheda, poi "Utile" → domanda NON presente nella scheda: il chatbot risponde che l'informazione non è presente.
@@ -57,7 +50,7 @@ C1 "Apri la guida e scansiona un QR" → V1 inquadra il QR (oppure "Simula la sc
 > Per la demo conviene stampare il PDF del QR o mostrarlo sullo schermo di un secondo telefono e inquadrarlo.
 
 **S3 – Curatore: consultare, aggiornare e uscire**
-C3 apri l'opera → C4: percentuali, domande frequenti con riassunto (generate da Groq) e storico con i voti. Le domande fuori scheda sono segnate in arancione → "Modifica scheda" → aggiungi l'informazione mancante e "Salva scheda" → torna a C3 e tocca "Esci" → si torna a C1.
+C3 apri l'opera → C4: percentuali, domande frequenti con riassunto (generate da Groq) e storico delle domande, a pagine da 20, con filtri (Tutte, Info mancante, Non utili, Non valutate), ordine dal più o meno recente ed esportazione in CSV. Le domande fuori scheda sono segnate in arancione con "Informazione mancante" → "Modifica scheda" → aggiungi l'informazione mancante e "Salva scheda" → torna a C3 e tocca "Esci" → si torna a C1.
 
 ## Struttura
 
@@ -68,7 +61,8 @@ C3 apri l'opera → C4: percentuali, domande frequenti con riassunto (generate d
 | `lib/visitatore.dart` | V1 Scansione, V2 Scheda, V3 Chatbot |
 | `lib/groq.dart` | Prompt del chatbot (solo scheda) e analisi delle domande frequenti |
 | `lib/common.dart` | Client Supabase e widget condivisi |
-| `lib/config.dart` | Chiavi Supabase e Groq |
+| `lib/config.dart` | Chiavi Supabase e Groq (segnaposto da sostituire) |
+| `android/.../MainActivity.kt` | Codice nativo Android: salva PNG e CSV in Download |
 | `supabase/setup.sql` | Tabelle, permessi e bucket immagini |
 
 **Scelte di semplificazione:**
@@ -76,6 +70,7 @@ C3 apri l'opera → C4: percentuali, domande frequenti con riassunto (generate d
 - Nome e città del museo sono salvati nei metadati dell'utente Supabase.
 - La scheda viene sovrascritta a ogni modifica (`updated_at`), senza storico delle versioni.
 - Il chatbot riceve una domanda alla volta e non ricorda le precedenti.
+- L'esportazione CSV usa il separatore `;` e contiene tutte le domande del filtro attivo.
 - Le domande frequenti vengono ricalcolate con Groq ogni volta che si apre C4 (pulsante ↻ per aggiornare).
 
 ## Problemi comuni

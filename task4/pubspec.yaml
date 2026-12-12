@@ -1,0 +1,30 @@
+name: guida_museale
+description: "Guida museale AI-assisted - MVP demo (Flutter + Supabase + Groq)"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # come nel progetto del prof
+  supabase_flutter: ^2.8.0
+  http: ^1.2.0
+  image_picker: ^1.1.2
+  # nuovi per questa app
+  mobile_scanner: ^7.0.0   # lettura QR con la fotocamera (V1)
+  qr_flutter: ^4.1.0       # disegno del QR (C6)
+  pdf: ^3.11.0             # PDF da stampare con il QR (C6)
+  printing: ^5.13.0        # finestra di stampa / salva PDF (C6)
+  share_plus: ^11.0.0      # "Scarica PNG" / CSV su iOS: menu di condivisione (C6)
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

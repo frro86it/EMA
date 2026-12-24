@@ -1,0 +1,48 @@
+{
+ "title": "C4",
+ "results": [
+  {
+   "name": "C4: il Unit of Work di jobs usa una sessione diversa da quella del repository",
+   "file": "app/modules/jobs/deps.py",
+   "test": "test_one_request_uses_exactly_one_session_shared_by_all_components",
+   "reason": "AssertionError: jobs.uow",
+   "status": "catturata"
+  },
+  {
+   "name": "C4: il CompanyLookup usa una sessione propria",
+   "file": "app/modules/auth/deps.py",
+   "test": "test_one_request_uses_exactly_one_session_shared_by_all_components",
+   "reason": "AssertionError: auth.company_lookup",
+   "status": "catturata"
+  },
+  {
+   "name": "C4: il repository dei refresh token usa una sessione propria",
+   "file": "app/modules/auth/deps.py",
+   "test": "test_one_request_uses_exactly_one_session_shared_by_all_components",
+   "reason": "AssertionError: auth.refresh_tokens",
+   "status": "catturata"
+  },
+  {
+   "name": "C4: get_session non chiude la sessione",
+   "file": "app/core/db.py",
+   "test": "test_the_session_is_closed_when_the_request_ends",
+   "reason": "AssertionError: assert (2 == 2 and False)",
+   "status": "catturata"
+  },
+  {
+   "name": "C4: get_session non chiude la sessione se c'è un'eccezione (niente finally)",
+   "file": "app/core/db.py",
+   "test": "test_the_session_is_closed_when_the_request_ends",
+   "reason": "AssertionError: assert (2 == 2 and False)",
+   "status": "catturata"
+  },
+  {
+   "name": "C4: un lookup fa commit da solo",
+   "file": "app/modules/auth/sql_company_lookup.py",
+   "test": "test_lookups_never_commit_on_their_own",
+   "reason": "AssertionError: assert ([<tests.test_request_session.wired.<locals>.SpySession object at 0x7fea00d65480>, <tests.test_request_session.wired.<l....SpyS",
+   "status": "catturata"
+  }
+ ],
+ "restore": "954 passed in 41.85s"
+}

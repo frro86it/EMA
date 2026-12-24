@@ -1,0 +1,27 @@
+{
+ "title": "C3",
+ "results": [
+  {
+   "name": "C3: l'access token accetta anche un token di tipo sbagliato (refresh)",
+   "file": "app/modules/auth/jwt_token_provider.py",
+   "test": "test_every_protected_route_rejects_a_real_refresh_token_used_as_access_token[GET /api/auth/me]",
+   "reason": "AssertionError: assert 200 == 401",
+   "status": "catturata"
+  },
+  {
+   "name": "C3: la scadenza dell'access token non viene controllata",
+   "file": "app/modules/auth/jwt_token_provider.py",
+   "test": "test_every_protected_route_rejects_an_expired_access_token[GET /api/auth/me]",
+   "reason": "AssertionError: assert 200 == 401",
+   "status": "catturata"
+  },
+  {
+   "name": "C3: la firma non è verificata (qualunque token ben formato passa)",
+   "file": "app/modules/auth/jwt_token_provider.py",
+   "test": "test_every_protected_route_rejects_garbage_and_malformed_credentials[GET /api/auth/me]",
+   "reason": "AssertionError: {'Authorization': 'Bearer <token-di-prova-omesso>",
+   "status": "catturata"
+  }
+ ],
+ "restore": "954 passed in 40.48s"
+}

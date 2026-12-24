@@ -1,0 +1,83 @@
+{
+ "title": "D3-D5",
+ "results": [
+  {
+   "name": "D3: l'elenco delle candidature non ha più Cache-Control: no-store",
+   "file": "app/modules/applications/router.py",
+   "test": "test_private_json_with_personal_data_is_never_cached",
+   "reason": "KeyError: 'cache-control'",
+   "status": "catturata"
+  },
+  {
+   "name": "D3: il dettaglio della candidatura non ha più Cache-Control: no-store",
+   "file": "app/modules/applications/router.py",
+   "test": "test_private_json_with_personal_data_is_never_cached",
+   "reason": "KeyError: 'cache-control'",
+   "status": "catturata"
+  },
+  {
+   "name": "D3: la politica diventa una cache lunga invece di no-store",
+   "file": "app/modules/applications/router.py",
+   "test": "test_private_json_with_personal_data_is_never_cached",
+   "reason": "AssertionError: assert ('max-age=3600' == 'no-store'",
+   "status": "catturata"
+  },
+  {
+   "name": "D3: il download del CV perde Cache-Control: no-store",
+   "file": "app/modules/applications/router.py",
+   "test": "test_cv_download_headers",
+   "reason": "KeyError: 'cache-control'",
+   "status": "catturata"
+  },
+  {
+   "name": "D5: nessun controllo dei caratteri di controllo",
+   "file": "app/modules/applications/domain.py",
+   "test": "test_control_characters_are_rejected_wherever_they_are[first_name-NUL-\\x00-start]",
+   "reason": "Failed: DID NOT RAISE InvalidApplication",
+   "status": "catturata"
+  },
+  {
+   "name": "D5: il controllo avviene DOPO strip() (0x1F a inizio campo sparisce in silenzio)",
+   "file": "app/modules/applications/domain.py",
+   "test": "test_control_characters_are_rejected_wherever_they_are[first_name-tabulazione-\\t-start]",
+   "reason": "Failed: DID NOT RAISE InvalidApplication",
+   "status": "catturata"
+  },
+  {
+   "name": "D5: i caratteri di controllo (Cc) non sono più vietati",
+   "file": "app/modules/applications/domain.py",
+   "test": "test_control_characters_are_rejected_wherever_they_are[first_name-NUL-\\x00-start]",
+   "reason": "Failed: DID NOT RAISE InvalidApplication",
+   "status": "catturata"
+  },
+  {
+   "name": "D5: i separatori di riga e paragrafo (Zl, Zp) non sono più vietati",
+   "file": "app/modules/applications/domain.py",
+   "test": "test_control_characters_are_rejected_wherever_they_are[first_name-separatore di riga U+2028-\\u2028-start]",
+   "reason": "Failed: DID NOT RAISE InvalidApplication",
+   "status": "catturata"
+  },
+  {
+   "name": "D5: si vietano anche i caratteri di formato (ZWNJ dei nomi persiani rifiutato)",
+   "file": "app/modules/applications/domain.py",
+   "test": "test_legitimate_international_names_are_kept_exactly[\\u0645\\u06cc\\u200c\\u062e\\u0648\\u0627\\u0647\\u0645]",
+   "reason": "app.modules.applications.domain.InvalidApplication: il campo nome contiene caratteri di controllo non ammessi",
+   "status": "catturata"
+  },
+  {
+   "name": "D5: l'email non è più controllata",
+   "file": "app/modules/applications/domain.py",
+   "test": "test_control_characters_are_rejected_wherever_they_are[email-NUL-\\x00-start]",
+   "reason": "Failed: DID NOT RAISE InvalidApplication",
+   "status": "catturata"
+  },
+  {
+   "name": "D5: il messaggio di errore ripete il valore rifiutato",
+   "file": "app/modules/applications/domain.py",
+   "test": "test_the_error_message_never_repeats_the_rejected_value",
+   "reason": "assert ('Ma' not in \"il campo no...'Ma\\\\x00rio'\"",
+   "status": "catturata"
+  }
+ ],
+ "restore": "1110 passed in 48.01s"
+}

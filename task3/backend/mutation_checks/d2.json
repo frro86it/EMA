@@ -1,0 +1,27 @@
+{
+ "title": "Fase D (guardie)",
+ "results": [
+  {
+   "name": "router: il download non richiede autenticazione",
+   "file": "app/modules/applications/router.py",
+   "test": "test_protection_matches_the_inventory[GET /api/company/applications/{application_id}/cv]",
+   "reason": "AssertionError: assert ('security' in {'tags': ['applications'], 'summary': 'Download Cv', 'operationId': 'download_cv_api_company_applications__appli",
+   "status": "catturata"
+  },
+  {
+   "name": "router: l'elenco delle candidature non richiede autenticazione",
+   "file": "app/modules/applications/router.py",
+   "test": "test_protection_matches_the_inventory[GET /api/company/jobs/{job_id}/applications]",
+   "reason": "AssertionError: assert ('security' in {'tags': ['applications'], 'summary': 'List For Job', 'operationId': 'list_for_job_api_company_jobs__job_id__app",
+   "status": "catturata"
+  },
+  {
+   "name": "router: il dettaglio non richiede autenticazione",
+   "file": "app/modules/applications/router.py",
+   "test": "test_protection_matches_the_inventory[GET /api/company/applications/{application_id}]",
+   "reason": "AssertionError: assert ('security' in {'tags': ['applications'], 'summary': 'Detail', 'operationId': 'detail_api_company_applications__application_id_",
+   "status": "catturata"
+  }
+ ],
+ "restore": "954 passed in 43.03s"
+}

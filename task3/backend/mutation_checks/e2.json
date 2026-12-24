@@ -1,0 +1,83 @@
+{
+ "title": "D2",
+ "results": [
+  {
+   "name": "D2: con il rollback fallito si continua a interrogare la sessione",
+   "file": "app/modules/applications/service.py",
+   "test": "test_failed_commit_and_failed_rollback_means_undetermined_outcome_and_the_file_is_kept",
+   "reason": "ConnectionError: commit fallito per mario@example.com / Mario Rossi",
+   "status": "catturata"
+  },
+  {
+   "name": "D2: con il rollback fallito si cancella comunque il file",
+   "file": "app/modules/applications/service.py",
+   "test": "test_failed_commit_and_failed_rollback_means_undetermined_outcome_and_the_file_is_kept",
+   "reason": "AssertionError: assert (['00000000000...000000000001'] == []",
+   "status": "catturata"
+  },
+  {
+   "name": "D2: l'errore indeterminato perde la causa originale (niente 'from error')",
+   "file": "app/modules/applications/service.py",
+   "test": "test_failed_commit_and_failed_rollback_means_undetermined_outcome_and_the_file_is_kept",
+   "reason": "AssertionError: assert (False)",
+   "status": "catturata"
+  },
+  {
+   "name": "D2: con commit e rollback falliti l'invio viene dichiarato riuscito",
+   "file": "app/modules/applications/service.py",
+   "test": "test_failed_commit_and_failed_rollback_means_undetermined_outcome_and_the_file_is_kept",
+   "reason": "Failed: DID NOT RAISE OutcomeUncertain",
+   "status": "catturata"
+  },
+  {
+   "name": "D2: il log dell'esito indeterminato riporta il messaggio dell'errore del commit (dati personali)",
+   "file": "app/modules/applications/service.py",
+   "test": "test_undetermined_outcome_is_logged_with_the_key_but_without_personal_data",
+   "reason": "assert not True",
+   "status": "catturata"
+  },
+  {
+   "name": "D2: dopo un rollback riuscito il file si cancella senza verificare",
+   "file": "app/modules/applications/service.py",
+   "test": "test_commit_error_but_application_actually_saved_keeps_the_file_and_succeeds",
+   "reason": "ConnectionError: risposta persa dopo la conferma",
+   "status": "catturata"
+  },
+  {
+   "name": "D2: il log della verifica fallita riporta il messaggio dell'errore (dati personali)",
+   "file": "app/modules/applications/service.py",
+   "test": "test_when_the_verification_after_a_good_rollback_fails_the_log_has_no_personal_data",
+   "reason": "AssertionError: assert ('00000000000000000000000000000001' in 'ERROR    app.modules.applications.service:service.py:135 Esito del commit non determina",
+   "status": "catturata"
+  },
+  {
+   "name": "D2: il log del rollback fallito prima del commit riporta il messaggio (dati personali)",
+   "file": "app/modules/applications/service.py",
+   "test": "test_a_failed_rollback_after_a_failure_BEFORE_the_commit_still_removes_the_file",
+   "reason": "assert not True",
+   "status": "catturata"
+  },
+  {
+   "name": "D2: prima del commit il file non si cancella più se il rollback fallisce (esito certo ignorato)",
+   "file": "app/modules/applications/service.py",
+   "test": "test_repository_failure_rolls_back_and_removes_the_file",
+   "reason": "AssertionError: assert ([] == ['00000000000...000000000001']",
+   "status": "catturata"
+  },
+  {
+   "name": "D2: il router registra la catena di eccezioni dell'esito indeterminato (dati personali)",
+   "file": "app/modules/applications/router.py",
+   "test": "test_an_undetermined_outcome_is_a_generic_500_and_its_cause_never_reaches_the_log_text",
+   "reason": "assert ('mario@example.com' not in 'ERROR    ap...eterminato\\n'",
+   "status": "catturata"
+  },
+  {
+   "name": "D2: OutcomeUncertain non è più un DataInconsistency (il router non lo gestisce)",
+   "file": "app/modules/applications/domain.py",
+   "test": "test_the_undetermined_error_is_a_data_inconsistency_so_http_answers_a_generic_500",
+   "reason": "ConnectionError: commit fallito per mario@example.com / Mario Rossi",
+   "status": "catturata"
+  }
+ ],
+ "restore": "1110 passed in 46.89s"
+}

@@ -1,0 +1,17 @@
+# Versioni FISSATE (le stesse con cui i test passano). Per aggiornarle: cambia il numero,
+# lancia `pytest tests -q` e `pytest live_tests -q`, e committa solo se è tutto verde.
+# Nota: sono le dipendenze dirette. Per fissare ANCHE quelle indirette, dopo aver visto i test verdi:
+#   pip freeze > requirements.lock
+fastapi==0.164.0
+uvicorn[standard]==0.54.0
+sqlmodel==0.0.50
+pyjwt==2.15.1
+pwdlib[argon2]==0.4.2
+python-multipart==0.0.34
+pydantic-settings==2.16.3
+email-validator==2.4.0
+
+# solo per i test
+httpx2==2.16.2
+pytest==9.2.0
+opentelemetry-api==1.45.2

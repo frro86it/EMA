@@ -1,0 +1,26 @@
+# Ambiente e segreti: MAI nel repository (il repository e' pubblico)
+.venv/
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Dati locali: database con dati personali, file caricati (curriculum), log
+bacheca.db
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+uploads/*
+!uploads/.gitkeep
+live_uploads/
+*.log
+
+# Sistema operativo ed editor
+.DS_Store
+.idea/
+.vscode/

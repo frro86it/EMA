@@ -1,0 +1,321 @@
+{
+ "title": "Fase D",
+ "results": [
+  {
+   "name": "service: l'invio non verifica che l'annuncio esista",
+   "file": "app/modules/applications/service.py",
+   "test": "test_an_unknown_job_is_rejected_before_touching_the_archive",
+   "reason": "assert (1 == 0)",
+   "status": "catturata"
+  },
+  {
+   "name": "service: l'elenco non verifica l'appartenenza dell'annuncio all'azienda",
+   "file": "app/modules/applications/service.py",
+   "test": "test_a_company_lists_the_applications_of_its_own_job",
+   "reason": "AssertionError: assert ('belongs_to_company', '36b935da-0773-4ab0-a11d-3a860347af70', 'ef2aeb3b-bc07-413b-bcf8-d86a27aa811b') in []",
+   "status": "catturata"
+  },
+  {
+   "name": "service: l'elenco usa exists invece di belongs_to_company",
+   "file": "app/modules/applications/service.py",
+   "test": "test_a_company_lists_the_applications_of_its_own_job",
+   "reason": "AssertionError: assert ('belongs_to_company', '4ad20801-a328-4469-8ce1-e7d5080cb553', '8ecd7261-2c8f-49d3-af2f-9456c2b2438e') in [('exists', '4ad20801",
+   "status": "catturata"
+  },
+  {
+   "name": "service: il dettaglio non verifica l'appartenenza (accesso a candidature altrui)",
+   "file": "app/modules/applications/service.py",
+   "test": "test_a_company_reads_the_detail_of_its_own_application",
+   "reason": "AssertionError: assert [] == [('belongs_to...f0823086524')]",
+   "status": "catturata"
+  },
+  {
+   "name": "service: il download non verifica l'autorizzazione (curriculum altrui)",
+   "file": "app/modules/applications/service.py",
+   "test": "test_the_cv_is_opened_only_after_the_authorization",
+   "reason": "Failed: file aperto senza autorizzazione",
+   "status": "catturata"
+  },
+  {
+   "name": "router: il download non richiede autenticazione",
+   "file": "app/modules/applications/router.py",
+   "test": "test_s2_s3_the_candidate_applies_and_the_company_reads_the_application_and_the_cv",
+   "reason": "assert (404 == 200)",
+   "status": "catturata"
+  },
+  {
+   "name": "router: l'elenco delle candidature non richiede autenticazione",
+   "file": "app/modules/applications/router.py",
+   "test": "test_s2_s3_the_candidate_applies_and_the_company_reads_the_application_and_the_cv",
+   "reason": "assert (404 == 200)",
+   "status": "catturata"
+  },
+  {
+   "name": "router: l'elenco delle candidature senza tetto sull'offset",
+   "file": "app/modules/applications/router.py",
+   "test": "test_company_listing_defaults_and_bad_pagination",
+   "reason": "AssertionError: offset=-1",
+   "status": "catturata"
+  },
+  {
+   "name": "router: nessun limite sull'intera richiesta (max_body_size)",
+   "file": "app/modules/applications/router.py",
+   "test": "test_a_request_over_the_total_limit_is_413_and_never_reaches_the_service",
+   "reason": "assert (201 == 413)",
+   "status": "catturata"
+  },
+  {
+   "name": "archivio: nessun limite di dimensione del file",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_a_cv_over_the_cv_limit_is_413_and_leaves_nothing",
+   "reason": "assert (201 == 413)",
+   "status": "catturata"
+  },
+  {
+   "name": "service: limite del curriculum non passato all'archivio (illimitato)",
+   "file": "app/modules/applications/service.py",
+   "test": "test_a_pdf_over_the_limit_is_rejected_and_leaves_nothing",
+   "reason": "Failed: DID NOT RAISE FileTooLarge",
+   "status": "catturata"
+  },
+  {
+   "name": "service: nessuna validazione del formato PDF",
+   "file": "app/modules/applications/service.py",
+   "test": "test_a_file_that_is_not_a_pdf_is_rejected_by_content[]",
+   "reason": "app.modules.applications.domain.InvalidApplication: il curriculum è vuoto",
+   "status": "catturata"
+  },
+  {
+   "name": "dominio: il riconoscimento PDF guarda solo l'intestazione (non la fine)",
+   "file": "app/modules/applications/domain.py",
+   "test": "test_non_pdf_content_is_not_recognised[%PDF-1.4\\n-nessun marcatore finale]",
+   "reason": "AssertionError: assert not True",
+   "status": "catturata"
+  },
+  {
+   "name": "service: il file non viene riavvolto dopo il controllo del formato",
+   "file": "app/modules/applications/service.py",
+   "test": "test_a_valid_application_is_saved_with_its_cv_and_confirmed",
+   "reason": "app.modules.applications.domain.InvalidApplication: il curriculum è vuoto",
+   "status": "catturata"
+  },
+  {
+   "name": "archivio: le chiavi non vengono validate (path traversal dal database)",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_malformed_keys_are_never_found[local-/etc/passwd]",
+   "reason": "Failed: DID NOT RAISE StoredFileNotFound",
+   "status": "catturata"
+  },
+  {
+   "name": "archivio: si seguono i collegamenti simbolici in lettura",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_a_symlink_with_a_valid_key_is_never_followed",
+   "reason": "Failed: DID NOT RAISE StoredFileNotFound",
+   "status": "catturata"
+  },
+  {
+   "name": "archivio: si può sovrascrivere un file esistente (niente O_EXCL)",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_an_existing_file_is_never_overwritten_even_on_a_key_collision",
+   "reason": "AssertionError: assert 'cccccccccccc...ccccccccccccc' == 'dddddddddddd...ddddddddddddd'",
+   "status": "catturata"
+  },
+  {
+   "name": "archivio: file leggibili da altri utenti (0644)",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_folder_and_files_are_private_to_the_owner",
+   "reason": "AssertionError: assert 420 == 384",
+   "status": "catturata"
+  },
+  {
+   "name": "archivio: cartella leggibile da altri utenti (0755)",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_folder_and_files_are_private_to_the_owner",
+   "reason": "AssertionError: assert 493 == 448",
+   "status": "catturata"
+  },
+  {
+   "name": "archivio: il file parziale non viene rimosso dopo un errore",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_a_cv_over_the_cv_limit_is_413_and_leaves_nothing",
+   "reason": "AssertionError: assert ([PosixPath('/...d493432551d')] == []",
+   "status": "catturata"
+  },
+  {
+   "name": "archivio: i dettagli del disco finiscono nel messaggio dell'errore",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_when_the_folder_cannot_be_used_the_error_is_generic_and_logged",
+   "reason": "assert ('/tmp/pytest...r_cannot_be0' not in \"cartella de...be0/uploads'\"",
+   "status": "catturata"
+  },
+  {
+   "name": "service: nessuna pulizia del file dopo un errore del repository",
+   "file": "app/modules/applications/service.py",
+   "test": "test_repository_failure_rolls_back_and_removes_the_file",
+   "reason": "assert (0 == 1)",
+   "status": "catturata"
+  },
+  {
+   "name": "service: nessuna pulizia del file se l'annuncio sparisce (404)",
+   "file": "app/modules/applications/service.py",
+   "test": "test_job_that_disappears_between_check_and_save_is_a_404_and_the_file_is_removed",
+   "reason": "assert (0 == 1)",
+   "status": "catturata"
+  },
+  {
+   "name": "service: dopo un commit fallito il file si cancella SEMPRE (anche con esito incerto)",
+   "file": "app/modules/applications/service.py",
+   "test": "test_commit_failure_with_unknown_outcome_keeps_the_file_and_logs_the_key",
+   "reason": "AssertionError: assert (['00000000000...000000000001'] == []",
+   "status": "catturata"
+  },
+  {
+   "name": "service: dopo un commit fallito si ignora la verifica e si cancella il file",
+   "file": "app/modules/applications/service.py",
+   "test": "test_commit_error_but_application_actually_saved_keeps_the_file_and_succeeds",
+   "reason": "ConnectionError: risposta persa dopo la conferma",
+   "status": "catturata"
+  },
+  {
+   "name": "service: dopo un commit fallito con candidatura assente il file resta",
+   "file": "app/modules/applications/service.py",
+   "test": "test_commit_failure_with_no_trace_of_the_application_removes_the_file",
+   "reason": "AssertionError: assert ([] == ['00000000000...000000000001']",
+   "status": "catturata"
+  },
+  {
+   "name": "service: un errore della pulizia nasconde l'errore originale",
+   "file": "app/modules/applications/service.py",
+   "test": "test_failed_cleanup_does_not_hide_the_original_error_and_is_logged",
+   "reason": "RuntimeError: database giù",
+   "status": "catturata"
+  },
+  {
+   "name": "service: il curriculum mancante risulta un download riuscito (vuoto)",
+   "file": "app/modules/applications/service.py",
+   "test": "test_a_missing_cv_file_is_reported_not_served",
+   "reason": "Failed: DID NOT RAISE CvUnavailable",
+   "status": "catturata"
+  },
+  {
+   "name": "modello: la candidatura non ha la chiave esterna verso jobs",
+   "file": "app/modules/applications/sql_models.py",
+   "test": "test_an_application_for_a_missing_job_is_rejected[sql]",
+   "reason": "Failed: DID NOT RAISE DataInconsistency",
+   "status": "catturata"
+  },
+  {
+   "name": "modello: la chiave del curriculum non è univoca",
+   "file": "app/modules/applications/sql_models.py",
+   "test": "test_the_cv_key_is_unique[sql]",
+   "reason": "Failed: DID NOT RAISE DataInconsistency",
+   "status": "catturata"
+  },
+  {
+   "name": "repository: ordine dal più vecchio",
+   "file": "app/modules/applications/sql_repository.py",
+   "test": "test_listing_is_newest_first_and_paginated",
+   "reason": "AssertionError: assert [['Uno', 'Due...], ['Cinque']] == [['Cinque', '...ue'], ['Uno']]",
+   "status": "catturata"
+  },
+  {
+   "name": "repository: l'elenco non filtra per annuncio",
+   "file": "app/modules/applications/sql_repository.py",
+   "test": "test_a_company_sees_only_its_own_applications_in_the_listing",
+   "reason": "AssertionError: assert ['Bruno', 'Anna'] == ['Anna']",
+   "status": "catturata"
+  },
+  {
+   "name": "composition: le chiavi esterne non sono attive (PRAGMA OFF)",
+   "file": "app/core/db.py",
+   "test": "test_an_application_for_a_missing_job_is_rejected[sql]",
+   "reason": "Failed: DID NOT RAISE DataInconsistency",
+   "status": "catturata"
+  },
+  {
+   "name": "download: manca Cache-Control no-store",
+   "file": "app/modules/applications/router.py",
+   "test": "test_cv_download_headers",
+   "reason": "KeyError: 'cache-control'",
+   "status": "catturata"
+  },
+  {
+   "name": "download: manca X-Content-Type-Options nosniff",
+   "file": "app/modules/applications/router.py",
+   "test": "test_cv_download_headers",
+   "reason": "KeyError: 'x-content-type-options'",
+   "status": "catturata"
+  },
+  {
+   "name": "download: il file si apre nel browser (inline)",
+   "file": "app/modules/applications/router.py",
+   "test": "test_cv_download_headers",
+   "reason": "assert 'inline; file...ulum-a-1.pdf\"' == 'attachment; ...ulum-a-1.pdf\"'",
+   "status": "catturata"
+  },
+  {
+   "name": "conferma pubblica: espone l'email del candidato",
+   "file": "app/modules/applications/schemas.py",
+   "test": "test_a_valid_submission_returns_201_with_a_minimal_receipt",
+   "reason": "AssertionError: assert ({'created_at'...id', 'job_id'} == {'created_at', 'id', 'job_id'}",
+   "status": "catturata"
+  },
+  {
+   "name": "vista azienda: espone la chiave interna del file",
+   "file": "app/modules/applications/schemas.py",
+   "test": "test_company_listing_uses_the_authenticated_company_and_pagination",
+   "reason": "AssertionError: assert {'created_at'...e', 'id', ...} == {'created_at'...'job_id', ...}",
+   "status": "catturata"
+  },
+  {
+   "name": "router: un errore di archivio nell'invio diventa 500",
+   "file": "app/modules/applications/router.py",
+   "test": "test_domain_errors_become_http_errors_with_fixed_messages[error4-503-Archivio dei curriculum non disponibile, riprova pi\\xf9 tardi]",
+   "reason": "assert (500 == 503)",
+   "status": "catturata"
+  },
+  {
+   "name": "config: il limite della richiesta può essere minore del file",
+   "file": "app/core/config.py",
+   "test": "test_nonsensical_upload_limits_stop_the_server_from_starting[env3]",
+   "reason": "Failed: DID NOT RAISE ValidationError",
+   "status": "catturata"
+  },
+  {
+   "name": "deps: l'Unit of Work di applications usa una sessione diversa",
+   "file": "app/modules/applications/deps.py",
+   "test": "test_s2_s3_the_candidate_applies_and_the_company_reads_the_application_and_the_cv",
+   "reason": "AssertionError: assert (200 == 200 and [] == ['29ffa32f-7f...16ad88ae3471']",
+   "status": "catturata"
+  },
+  {
+   "name": "dominio: l'email non viene validata",
+   "file": "app/modules/applications/domain.py",
+   "test": "test_malformed_emails_are_rejected[senza-chiocciola]",
+   "reason": "Failed: DID NOT RAISE InvalidApplication",
+   "status": "catturata"
+  },
+  {
+   "name": "architettura: applications importa il repository SQL privato di jobs",
+   "file": "app/modules/applications/service.py",
+   "test": "test_rule_holds_in_real_code[R-08]",
+   "reason": "AssertionError:",
+   "status": "catturata"
+  },
+  {
+   "name": "architettura: applications importa il service di jobs",
+   "file": "app/modules/applications/service.py",
+   "test": "test_rule_holds_in_real_code[R-08]",
+   "reason": "AssertionError:",
+   "status": "catturata"
+  },
+  {
+   "name": "architettura: jobs importa applications (ciclo tra moduli)",
+   "file": "app/modules/jobs/service.py",
+   "test": "test_rule_holds_in_real_code[R-08]",
+   "reason": "AssertionError:",
+   "status": "catturata"
+  }
+ ],
+ "restore": "954 passed in 41.40s"
+}

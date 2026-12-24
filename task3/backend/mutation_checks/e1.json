@@ -1,0 +1,90 @@
+{
+ "title": "D1",
+ "results": [
+  {
+   "name": "D1: la radice che è un collegamento simbolico non viene rifiutata",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_a_root_that_is_a_symlink_is_refused_and_nothing_is_written_through_it",
+   "reason": "assert ('collegamento simbolico' in \"ERROR    app.modules.applications.file_storage:file_storage.py:131 Cartella dei curriculum NON sicura, rifiutata:",
+   "status": "catturata"
+  },
+  {
+   "name": "D1: i permessi larghi di una cartella preesistente non vengono controllati",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_a_preexisting_root_open_to_group_or_others_is_refused_without_changing_it[493]",
+   "reason": "Failed: DID NOT RAISE StorageUnavailable",
+   "status": "catturata"
+  },
+  {
+   "name": "D1: il proprietario della cartella non viene controllato",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_the_root_policy_on_posix_requires_the_owner_and_no_access_for_others",
+   "reason": "TypeError: argument of type 'NoneType' is not iterable",
+   "status": "catturata"
+  },
+  {
+   "name": "D1: la politica POSIX viene applicata anche dove non ha significato (Windows)",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_the_root_policy_on_windows_does_not_apply_posix_permissions_but_refuses_reparse_points",
+   "reason": "AssertionError: assert 'appartiene a un altro utente' is None",
+   "status": "catturata"
+  },
+  {
+   "name": "D1: un reparse point (junction) non viene rifiutato",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_the_root_policy_on_windows_does_not_apply_posix_permissions_but_refuses_reparse_points",
+   "reason": "TypeError: argument of type 'NoneType' is not iterable",
+   "status": "catturata"
+  },
+  {
+   "name": "D1: open non verifica la radice (la segue)",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_reading_and_deleting_also_refuse_a_root_that_became_a_symlink",
+   "reason": "Failed: DID NOT RAISE StorageUnavailable",
+   "status": "catturata"
+  },
+  {
+   "name": "D1: delete non verifica la radice (la segue)",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_reading_and_deleting_also_refuse_a_root_that_became_a_symlink",
+   "reason": "Failed: DID NOT RAISE StorageUnavailable",
+   "status": "catturata"
+  },
+  {
+   "name": "D1: save non verifica la radice se esiste già (solo mkdir)",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_a_root_that_is_a_symlink_is_refused_and_nothing_is_written_through_it",
+   "reason": "Failed: DID NOT RAISE StorageUnavailable",
+   "status": "catturata"
+  },
+  {
+   "name": "D1: la cartella viene creata con permessi 0755",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_the_file_lives_directly_in_the_folder_under_the_generated_key",
+   "reason": "app.modules.applications.ports.StorageUnavailable: cartella dei curriculum non sicura",
+   "status": "catturata"
+  },
+  {
+   "name": "D1: la lettura non usa la modalità binaria (O_BINARY)",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_files_are_opened_in_binary_mode_flag_on_every_platform",
+   "reason": "assert (2 == 2 and False)",
+   "status": "catturata"
+  },
+  {
+   "name": "D1: la scrittura non usa la modalità binaria (O_BINARY)",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_files_are_opened_in_binary_mode_flag_on_every_platform",
+   "reason": "assert (2 == 2 and False)",
+   "status": "catturata"
+  },
+  {
+   "name": "D1: il file non è più creato con O_EXCL (può sovrascrivere)",
+   "file": "app/modules/applications/file_storage.py",
+   "test": "test_an_existing_file_is_never_overwritten_even_on_a_key_collision",
+   "reason": "AssertionError: assert 'cccccccccccc...ccccccccccccc' == 'dddddddddddd...ddddddddddddd'",
+   "status": "catturata"
+  }
+ ],
+ "restore": "1110 passed in 44.29s"
+}
